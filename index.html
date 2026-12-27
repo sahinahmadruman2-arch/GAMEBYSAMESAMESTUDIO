@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="UNKNOWN SIGNAL — investigate the NEXUS-09 underground research facility.">
+  <title>UNKNOWN SIGNAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <main id="app">
+    <section id="menu-screen" class="screen menu-screen">
+      <div class="menu-top"><div class="studio-mark"><span class="studio-dot"></span> SAME SAME STUDIO</div><div class="build-tag">PROTOTYPE 0.1.0 <span>•</span> DEC 2049</div></div>
+      <div class="menu-content">
+        <div class="eyebrow"><span class="live-dot"></span> INCIDENT NEXUS-09 / CLASSIFIED</div>
+        <h1 class="game-logo">UNKNOWN<span>SIGNAL</span></h1>
+        <p class="menu-subtitle">NOT EVERY SIGNAL TELLS THE TRUTH.</p>
+        <div class="menu-divider"></div>
+        <p class="menu-copy">A signal has breached the silence beneath the facility.<br>Restore the systems. Read the evidence. Trust carefully.</p>
+        <button id="play-button" class="primary-button"><span>ENTER FACILITY</span><b>↗</b></button>
+        <button id="how-button" class="text-button">HOW TO PLAY <span>＋</span></button>
+        <div class="menu-foot"><span>SOLO FIELD TEST</span><span class="foot-line"></span><span>ONLINE MULTIPLAYER — NOT CONNECTED</span></div>
+      </div>
+      <div class="menu-side-note">NEXUS RESEARCH DIVISION <span>09</span></div>
+      <div class="menu-bottom"><span>2049.11.09 / 02:17:43</span><span>SECURE CHANNEL // SIGNAL UNSTABLE</span></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="game-header">
+        <div class="brand-small"><span class="brand-symbol">N</span><div><strong>NEXUS-09</strong><small>RESEARCH COMPLEX</small></div></div>
+        <div class="header-center"><span class="status-pip"></span><span id="system-status">FACILITY STATUS: UNSTABLE</span></div>
+        <button id="pause-button" class="icon-button" aria-label="Pause game">Ⅱ</button>
+      </header>
+      <div class="game-layout">
+        <aside class="left-panel">
+          <div class="panel-label">FIELD OPERATIVE</div>
+          <div class="operative-card"><div class="avatar"><span></span></div><div><strong>OPERATIVE 07</strong><small>UNVERIFIED IDENTITY</small></div><i class="online-indicator"></i></div>
+          <div class="panel-label objective-label">RESTORATION PROTOCOL <span id="objective-count">0/3</span></div>
+          <div class="objective-list" id="objective-list">
+            <div class="objective-row" data-objective="power"><span class="objective-icon">⌁</span><span><b>Power Routing</b><small>POWER STATION</small></span><i></i></div>
+            <div class="objective-row" data-objective="comms"><span class="objective-icon">⌁</span><span><b>Signal Calibration</b><small>COMMUNICATIONS</small></span><i></i></div>
+            <div class="objective-row" data-objective="records"><span class="objective-icon">⌕</span><span><b>Verify Records</b><small>SECURITY SECTOR</small></span><i></i></div>
+          </div>
+          <div class="panel-label evidence-label">SIGNAL LOG <span id="log-count">01</span></div>
+          <div id="signal-log" class="signal-log"><p><time>02:17</time> <span>Unknown carrier detected in lower sector.</span></p></div>
+          <div class="left-panel-foot"><span class="tiny-square"></span> LOCAL FIELD SIMULATION</div>
+        </aside>
+        <section class="world-column">
+          <div class="world-topline"><span><i></i> LIVE FACILITY FEED</span><span id="zone-name">CENTRAL HUB</span><span id="clock">02:17:43</span></div>
+          <div class="world-frame">
+            <canvas id="world" aria-label="Top-down view of the NEXUS-09 facility"></canvas>
+            <div class="map-overlay"><span>SECTOR MAP</span><button id="map-button" aria-label="Toggle map">⌖</button></div>
+            <div id="map-card" class="map-card hidden"><b>NEXUS-09 / FLOOR 01</b><span>HUB · RESEARCH · POWER</span><span>MEDICAL · SECURITY · COMMS</span><small>MAP DATA: PARTIAL</small></div>
+            <div id="toast" class="toast hidden"></div>
+            <div id="interact-hint" class="interact-hint hidden">E / TAP TO INTERACT</div>
+            <div id="signal-flash" class="signal-flash hidden"><span>INCOMING SIGNAL</span><b>UNKNOWN SOURCE</b><small>DATA INTEGRITY: UNCERTAIN</small></div>
+          </div>
+          <div class="world-footer"><span><i class="footer-dot"></i> POSITION TRACKING ACTIVE</span><span>WASD / ARROWS TO MOVE <b>·</b> E TO INTERACT</span></div>
+        </section>
+        <aside class="right-panel">
+          <div class="panel-label">FACILITY NETWORK</div>
+          <div class="network-card">
+            <div class="network-head"><span>POWER GRID</span><b id="power-percent">32%</b></div>
+            <div class="power-track"><i id="power-fill"></i></div>
+            <div class="network-node"><span class="node-dot warning"></span><span>MAIN CONTROL</span><b>WARN</b></div>
+            <div class="network-node"><span class="node-dot offline"></span><span>COMMUNICATIONS</span><b>OFF</b></div>
+            <div class="network-node"><span class="node-dot offline"></span><span>SECURITY</span><b>OFF</b></div>
+            <div class="network-node"><span class="node-dot warning"></span><span>LABORATORY</span><b>WARN</b></div>
+          </div>
+          <div class="panel-label evidence-panel-label">LAST TRANSMISSION</div>
+          <div class="transmission-card"><div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>...do not trust the<br>system timestamp...</p><small>RECORD 09-A / CORRUPTED</small></div>
+          <div class="connection-card"><span class="connection-icon">⌁</span><div><b>NETWORK STATUS</b><small>OFFLINE / SOLO TEST</small></div><span class="connection-led"></span></div>
+          <button id="review-button" class="review-button" disabled title="Signal Review is part of the future multiplayer phase">SIGNAL REVIEW <span>LOCKED</span></button>
+        </aside>
+      </div>
+      <div class="mobile-controls">
+        <div id="joystick" class="joystick"><div id="joystick-knob"></div></div>
+        <button id="action-button" class="action-button">INTERACT</button>
+      </div>
+      <div id="task-modal" class="modal-backdrop hidden">
+        <div class="task-modal"><button id="task-close" class="modal-close" aria-label="Close">×</button><div class="modal-kicker">NEXUS-09 / SYSTEM ACCESS</div><h2 id="task-title">SYSTEM RESTORATION</h2><p id="task-description">Complete the diagnostic sequence.</p><div id="task-content"></div><div class="task-status" id="task-status">AWAITING INPUT</div></div>
+      </div>
+      <div id="pause-modal" class="modal-backdrop hidden">
+        <div class="task-modal pause-modal"><div class="modal-kicker">FIELD SESSION</div><h2>SESSION PAUSED</h2><p>The facility simulation is on hold.</p><button id="resume-button" class="primary-button"><span>RESUME</span><b>↗</b></button><button id="exit-button" class="text-button">EXIT TO MAIN MENU</button></div>
+      </div>
+      <div id="complete-modal" class="modal-backdrop hidden">
+        <div class="task-modal complete-modal"><div class="success-mark">✓</div><div class="modal-kicker">RESTORATION PROTOCOL</div><h2>FACILITY STABILIZED</h2><p>You restored the three critical systems. But the signal source is still unknown.</p><div class="completion-stats"><span>SYSTEMS RESTORED <b>03 / 03</b></span><span>INCIDENT <b>UNRESOLVED</b></span></div><button id="replay-button" class="primary-button"><span>RUN SIMULATION AGAIN</span><b>↗</b></button><button id="menu-button" class="text-button">MAIN MENU</button></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
